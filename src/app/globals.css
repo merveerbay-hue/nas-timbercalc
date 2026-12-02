@@ -1,0 +1,313 @@
+@import 'tailwindcss';
+
+/* ── Design tokens (mirrors brand/tokens/tokens.json) ─────────────────── */
+@theme {
+  --color-espresso: #352516;
+  --color-linen: #f1e4d3;
+  --color-oak: #987555;
+  --color-olive: #747b61;
+  --color-clay: #ad7055;
+  --color-paper: #f8f5ef;
+  --color-chalk: #fdfbf7;
+  --color-stone: #d8d0c3;
+  --color-soil: #29251f;
+  --color-muted: #746d62;
+  /* Accessible text variants of accents (≥ 4.5:1 on paper) */
+  --color-oak-ink: #7a5b3f;
+  --color-olive-ink: #5c634b;
+  --color-clay-ink: #8c533b;
+
+  --font-serif: var(--font-cormorant), var(--font-cormorant-ext), Georgia, serif;
+  --font-sans: var(--font-manrope), var(--font-manrope-ext), 'Helvetica Neue', Arial, sans-serif;
+
+  --text-display: clamp(3.25rem, 1.4rem + 6.2vw, 7.5rem);
+  --text-display--line-height: 0.92;
+  --text-hero: clamp(2.875rem, 1.5rem + 4.4vw, 6rem);
+  --text-hero--line-height: 0.96;
+  --text-h2: clamp(2.25rem, 1.5rem + 2.4vw, 4rem);
+  --text-h2--line-height: 1.02;
+  --text-h3: clamp(1.625rem, 1.3rem + 1vw, 2.5rem);
+  --text-h3--line-height: 1.1;
+  --text-product: clamp(1.5rem, 1.3rem + 0.6vw, 2.125rem);
+  --text-product--line-height: 1.1;
+  --text-body: clamp(1rem, 0.95rem + 0.15vw, 1.125rem);
+  --text-body--line-height: 1.65;
+  --text-ui: 0.875rem;
+  --text-ui--line-height: 1.4;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.3;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-cg: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --breakpoint-xs: 23.4375rem;
+  --breakpoint-3xl: 120rem;
+}
+
+:root {
+  --gutter: clamp(1rem, 2.4vw, 2.5rem);
+  --header-h: 4.5rem;
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-slow: 600ms;
+  --dur-reveal: 900ms;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'ss01' on;
+  }
+  ::selection {
+    background: var(--color-espresso);
+    color: var(--color-linen);
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+  input[type='search']::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  dialog::backdrop {
+    background: rgb(41 37 31 / 0.5);
+  }
+}
+
+@layer components {
+  .container-cg {
+    width: 100%;
+    max-width: 105rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* 4 → 8 → 12 column editorial grid */
+  .grid-editorial {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  @media (min-width: 48rem) {
+    .grid-editorial {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .grid-editorial {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  .label {
+    font-family: var(--font-sans);
+    font-size: var(--text-label);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.012em;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: 'tnum' on, 'lnum' on;
+  }
+
+  /* Links: hairline underline that draws from the left */
+  .link-cg {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition: background-size var(--dur-base) var(--ease-out-quint);
+  }
+  .link-cg:hover {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+  .link-quiet {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition: background-size var(--dur-base) var(--ease-out-quint);
+  }
+  .link-quiet:hover,
+  .link-quiet[aria-current='page'] {
+    background-size: 100% 1px;
+  }
+
+  /* Buttons: rectangular, typographic — no pills */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0 1.75rem;
+    font-size: var(--text-label);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    border: 1px solid currentColor;
+    border-radius: 1px;
+    transition:
+      background-color var(--dur-base) var(--ease-out-quint),
+      color var(--dur-base) var(--ease-out-quint),
+      border-color var(--dur-base) var(--ease-out-quint);
+  }
+  .btn:disabled,
+  .btn[aria-disabled='true'] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-solid {
+    background: var(--color-espresso);
+    color: var(--color-linen);
+    border-color: var(--color-espresso);
+  }
+  .btn-solid:not(:disabled):hover {
+    background: var(--color-soil);
+  }
+  .btn-light {
+    background: var(--color-linen);
+    color: var(--color-espresso);
+    border-color: var(--color-linen);
+  }
+  .btn-light:not(:disabled):hover {
+    background: var(--color-chalk);
+  }
+  .btn-ghost:not(:disabled):hover {
+    background: var(--color-espresso);
+    color: var(--color-linen);
+    border-color: var(--color-espresso);
+  }
+  .btn-ghost-light:not(:disabled):hover {
+    background: var(--color-linen);
+    color: var(--color-espresso);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-stone);
+    padding: 0.75rem 0;
+    font-size: 1rem;
+    color: inherit;
+    border-radius: 0;
+    transition: border-color var(--dur-base) var(--ease-out-quint);
+  }
+  .field:focus {
+    outline: none;
+    border-color: currentColor;
+  }
+  .field:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--color-clay-ink);
+  }
+
+  .hairline {
+    border-color: color-mix(in srgb, currentColor 18%, transparent);
+  }
+
+  /* Paper grain used on placeholders and dark sections — subtle, static */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.22;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Scroll reveal — content is visible without JS; JS opts elements in. */
+  .reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition:
+      opacity var(--dur-reveal) var(--ease-out-quint),
+      transform var(--dur-reveal) var(--ease-out-quint);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal-ready [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-ready [data-reveal='image'] {
+    transform: scale(1.03);
+    clip-path: inset(6% 0 0 0);
+    transition:
+      opacity var(--dur-reveal) var(--ease-out-quint),
+      transform 1400ms var(--ease-out-quint),
+      clip-path 1100ms var(--ease-out-quint);
+  }
+  .reveal-ready [data-reveal='image'].is-revealed {
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+
+  .media-zoom {
+    transition: transform 1200ms var(--ease-out-quint);
+  }
+  .group:hover .media-zoom {
+    transform: scale(1.025);
+  }
+}
+
+/* Unlayered so it wins over the utility: muted text needs a deeper tone on linen (≥ 4.5:1). */
+.bg-linen .text-muted {
+  color: #635c52;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
