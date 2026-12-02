@@ -35,7 +35,7 @@ function Specs({ product, locale, dict }: { product: Product; locale: Locale; di
           <dt className="text-muted">{t(s.label, locale)}</dt>
           <dd className="num">
             {t(s.value, locale)}
-            {!s.verified && <span className="label ml-2 text-clay-ink" title={dict.status.provisional}>Provisional</span>}
+            {!s.verified && <span className="label ml-2 text-clay-ink" title={dict.status.provisional}>{dict.status.provisionalShort}</span>}
           </dd>
         </div>
       ))}

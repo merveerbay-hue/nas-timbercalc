@@ -4,6 +4,7 @@
  * claim of available inventory: see `lifecycle`, `purchaseApproved`, `fixture`.
  */
 import type { BrandSettings, Collection, Family, Product } from '@/lib/types';
+import { rootsRange } from './products-roots';
 
 export const brand: BrandSettings = {
   name: 'CROW & GRAIN',
@@ -34,60 +35,66 @@ export const families: Family[] = [
     key: 'nest',
     name: 'NEST',
     accent: 'olive',
-    status: 'planned',
+    status: 'active',
     description: {
       en: 'Organisation and storage that give every object a considered place.',
       tr: 'Her objeye düşünülmüş bir yer veren düzen ve saklama.',
+      de: 'Ordnung und Aufbewahrung, die jedem Objekt einen durchdachten Platz geben.',
     },
   },
   {
     key: 'forage',
     name: 'FORAGE',
     accent: 'olive',
-    status: 'planned',
+    status: 'active',
     description: {
       en: 'Spice mills, jars and pantry objects for the ingredients we keep close.',
       tr: 'Baharat değirmenleri, kavanozlar ve kiler objeleri.',
+      de: 'Gewürzmühlen, Gefäße und Vorratsobjekte für die Zutaten, die wir in Reichweite halten.',
     },
   },
   {
     key: 'feast',
     name: 'FEAST',
     accent: 'oak',
-    status: 'planned',
+    status: 'active',
     description: {
       en: 'Serving boards, trays and table objects made for gathering.',
       tr: 'Bir araya gelmek için servis tahtaları, tepsiler ve masa objeleri.',
+      de: 'Servierbretter, Tabletts und Tischobjekte für das Zusammenkommen.',
     },
   },
   {
     key: 'ritual',
     name: 'RITUAL',
     accent: 'clay',
-    status: 'planned',
+    status: 'active',
     description: {
       en: 'Coffee and tea objects for the small ceremonies of the day.',
       tr: 'Günün küçük törenleri için kahve ve çay objeleri.',
+      de: 'Kaffee- und Teeobjekte für die kleinen Zeremonien des Tages.',
     },
   },
   {
     key: 'pure',
     name: 'PURE',
     accent: 'olive',
-    status: 'planned',
+    status: 'active',
     description: {
       en: 'Sink organisation and cleaning tools, designed as carefully as everything else.',
       tr: 'Evye düzeni ve temizlik gereçleri, diğer her şey kadar özenle.',
+      de: 'Spülbereich und Reinigungswerkzeuge — so sorgfältig gestaltet wie alles andere.',
     },
   },
   {
     key: 'studio',
     name: 'STUDIO',
     accent: 'clay',
-    status: 'planned',
+    status: 'active',
     description: {
       en: 'Linen aprons, kitchen textiles and objects from the studio.',
       tr: 'Keten önlükler, mutfak tekstilleri ve stüdyodan objeler.',
+      de: 'Leinenschürzen, Küchentextilien und Objekte aus dem Studio.',
     },
   },
 ];
@@ -194,55 +201,11 @@ export const products: Product[] = [
     ],
     careGuide: 'wooden-boards',
     accessories: [],
-    related: [],
+    related: ['cg-rt-sofra', 'cg-rt-pass', 'cg-rt-level'],
     signatureTemplate: 'fold',
     createdAt: '2026-11-01',
   },
 
-  // ── Template fixtures (mode A only) ─────────────────────────────────────
-  // Exist solely to review grid, filter, sort, quick view and cart layouts.
-  // They are hidden in modes B and C and can never be purchased.
-  ...(
-    [
-      ['fx-grain-board', 'grain', 'oak', 'Preparation board', 'GRAIN fixture', 89, 'oak', '2026-10-01', 'in-stock'],
-      ['fx-feast-tray', 'feast', 'walnut', 'Serving tray', 'FEAST fixture', 145, 'walnut', '2026-10-12', 'preorder'],
-      ['fx-forage-mill', 'forage', 'ash', 'Spice mill', 'FORAGE fixture', 68, 'stone', '2026-09-20', 'out-of-stock'],
-      ['fx-ritual-cup', 'ritual', 'stoneware', 'Stoneware cup', 'RITUAL fixture', 34, 'clay', '2026-10-20', 'in-stock'],
-      ['fx-studio-apron', 'studio', 'linen', 'Linen apron', 'STUDIO fixture', 72, 'linen', '2026-08-30', 'in-stock'],
-      ['fx-pure-rack', 'pure', 'steel', 'Drying rack', 'PURE fixture', 120, 'steel', '2026-07-15', 'preorder'],
-    ] as const
-  ).map(([id, family, material, title, ref, price, tone, created, avail]): Product => ({
-    id,
-    slug: id,
-    reference: ref,
-    title: { en: `${title}` },
-    subtitle: { en: 'Template fixture — not a real product' },
-    family,
-    collection: 'roots',
-    lifecycle: 'concept',
-    publish: 'draft',
-    fixture: true,
-    purchaseApproved: false,
-    materials: [material],
-    functions: { en: ['Template'] },
-    summary: { en: 'Layout fixture used to review templates in private development. Not a product.' },
-    media: [
-      { role: 'primary', media: { kind: 'placeholder', shotId: `${id.toUpperCase()}-01`, tone, aspect: '4/5', brief: 'Fixture image slot — primary packshot.' } },
-      { role: 'secondary', media: { kind: 'placeholder', shotId: `${id.toUpperCase()}-02`, tone: 'paper', aspect: '4/5', brief: 'Fixture image slot — lifestyle on hover.' } },
-    ],
-    variants: [
-      {
-        id: `${id}-v1`,
-        sku: `${id.toUpperCase()}-V1`,
-        title: { en: 'Fixture variant' },
-        materialSlug: material,
-        prices: { EUR: price },
-        marketAvailability: { DE: avail, TR: avail },
-      },
-    ],
-    specifications: [],
-    accessories: [],
-    related: [],
-    createdAt: created,
-  })),
+  // Named ROOTS concept range across the seven families (draft copy).
+  ...rootsRange,
 ];

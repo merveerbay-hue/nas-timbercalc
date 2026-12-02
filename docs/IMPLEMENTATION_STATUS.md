@@ -34,7 +34,8 @@ commerce adapter. It is private, not deployed, not indexed and cannot take order
 
 - All product, editorial and market content (`src/content/`) — to move to the CMS.
 - All photography and video — procedural material placeholders with shot IDs.
-- Six template fixture products with sample EUR prices (mode A only).
+- 14 named ROOTS concept objects with full draft stories (en/tr/de) but no prices; the bag can
+  therefore not be filled in mode A until a product is priced (template fixtures removed).
 - Newsletter, waiting list and trade forms validate but store nothing.
 - Legal pages are placeholders (`legalReviewed: false`).
 - Commerce: no backend connected; checkout returns `disabled`.

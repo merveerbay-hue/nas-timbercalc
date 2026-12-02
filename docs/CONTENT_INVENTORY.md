@@ -19,8 +19,8 @@ Status: **Draft** = written for preview, needs brand approval · **Placeholder**
 | --- | --- |
 | ROOTS collection (title, statement, intro) | Draft |
 | ROOTS — FOLD (summary, 9-chapter story, specs) | Draft; all specs `verified: false`; no price |
-| Families ×7 (descriptions; planned families marked) | Draft |
-| 6 template products `fx-*` | Fixture — mode A only |
+| Families ×7 (descriptions; all active) | Draft |
+| ROOTS range: 14 named concept objects (`src/content/products-roots.ts`) — names, subtitles, functions, summaries and 3-paragraph stories in en / tr / de | Draft copy for brand approval; lifecycle `concept`, no prices, specs unverified |
 | Reviews | None. The product page states that reviews appear after launch |
 
 ## Editorial

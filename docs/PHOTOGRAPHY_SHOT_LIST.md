@@ -39,6 +39,13 @@ Each ID appears on its placeholder in mode A. Ratios are the slot ratios on the 
 
 The signature duality tiles reuse HOME-04B–D; ritual tiles use the ritual hero shots (`content/editorial.ts`).
 
+## ROOTS range (14 objects)
+
+Each object has three slots: `{CODE}-01` primary packshot 4:5, `{CODE}-02` in use 4:5, `{CODE}-03`
+detail 1:1. Codes: LEVEL, STIR, NICHE, STACK, MILL, CELLAR, SOFRA, PASS, EMBER, PAUSE, REST, SWEEP,
+WORK, CLOTH. The brief for every slot is in `src/content/products-roots.ts` and is printed on the
+placeholder in mode A.
+
 ## Materials
 
 `MAT-{WALNUT|OAK|ASH|STONEWARE|STEEL|LINEN}` 4:5 macro in raking light; `-A` 3:2 tactile macro,

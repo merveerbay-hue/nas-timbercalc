@@ -107,6 +107,7 @@ export function ProductGrid({ cards, notes, families, initialFamily, initialMate
     return list;
   }, [cards, family, material, price, availability, sort]);
 
+  const anyPriced = cards.some((c) => c.price !== undefined);
   const active = family.length + material.length + price.length + availability.length;
   const clear = () => {
     setFamily([]);
@@ -133,7 +134,7 @@ export function ProductGrid({ cards, notes, families, initialFamily, initialMate
     <div>
       <Group title={dict.shop.family} options={families.map((f) => [f.key, f.name])} value={family} onToggle={(v) => setFamily((x) => toggle(x, v))} />
       <Group title={dict.shop.material} options={materials} value={material} onToggle={(v) => setMaterial((x) => toggle(x, v))} />
-      <Group title={`${dict.shop.price} (EUR)`} options={PRICE_BANDS.map((b) => [b.key, b.label])} value={price} onToggle={(v) => setPrice((x) => toggle(x, v))} />
+      {anyPriced && <Group title={`${dict.shop.price} (EUR)`} options={PRICE_BANDS.map((b) => [b.key, b.label])} value={price} onToggle={(v) => setPrice((x) => toggle(x, v))} />}
       <Group title={dict.shop.availability} options={statuses.map((s) => [s, availabilityLabel[s]])} value={availability} onToggle={(v) => setAvailability((x) => toggle(x, v))} />
       {active > 0 && (
         <button type="button" onClick={clear} className="label link-cg mt-4">{dict.shop.clear}</button>
@@ -166,8 +167,8 @@ export function ProductGrid({ cards, notes, families, initialFamily, initialMate
             <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="min-h-11 cursor-pointer bg-transparent pr-1 text-ui focus-visible:outline-2">
               <option value="featured">{dict.shop.sortFeatured}</option>
               <option value="newest">{dict.shop.sortNewest}</option>
-              <option value="price-asc">{dict.shop.sortPriceAsc}</option>
-              <option value="price-desc">{dict.shop.sortPriceDesc}</option>
+              {anyPriced && <option value="price-asc">{dict.shop.sortPriceAsc}</option>}
+              {anyPriced && <option value="price-desc">{dict.shop.sortPriceDesc}</option>}
             </select>
           </label>
         </div>

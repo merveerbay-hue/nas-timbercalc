@@ -51,8 +51,31 @@ canAddToTestBag(p, flags) // mode A + fixture only — exercises the bag UI with
 
 Prices are stored per currency and **never converted** at runtime (`lib/format.ts`).
 
+## The ROOTS range
+
+| Ref | Name | Family | Material | Subtitle |
+| --- | --- | --- | --- | --- |
+| CG-RT-FOLD | ROOTS — FOLD | GRAIN | walnut | Preparation surface & elevated server (prototype) |
+| CG-RT-LEVEL | ROOTS — LEVEL | GRAIN | oak | Preparation board |
+| CG-RT-STIR | ROOTS — STIR | GRAIN | ash | Wooden utensil set (3) |
+| CG-RT-NICHE | ROOTS — NICHE | NEST | walnut | Knife & tool keeper |
+| CG-RT-STACK | ROOTS — STACK | NEST | oak | Stacking storage boxes (3) |
+| CG-RT-MILL | ROOTS — MILL | FORAGE | ash, steel | Spice mill |
+| CG-RT-CELLAR | ROOTS — CELLAR | FORAGE | stoneware, oak | Pantry jar |
+| CG-RT-SOFRA | ROOTS — SOFRA | FEAST | walnut | Round serving tray |
+| CG-RT-PASS | ROOTS — PASS | FEAST | oak | Long serving board |
+| CG-RT-EMBER | ROOTS — EMBER | RITUAL | steel, walnut | Coffee pot (cezve) |
+| CG-RT-PAUSE | ROOTS — PAUSE | RITUAL | stoneware | Cup & saucer (2) |
+| CG-RT-REST | ROOTS — REST | PURE | steel, oak | Dish rack |
+| CG-RT-SWEEP | ROOTS — SWEEP | PURE | ash | Dish brush, replaceable head |
+| CG-RT-WORK | ROOTS — WORK | STUDIO | linen | Linen apron |
+| CG-RT-CLOTH | ROOTS — CLOTH | STUDIO | linen | Kitchen cloths (2) |
+
+All except FOLD are `concept`; names and copy are drafts. Every specification is `verified: false`
+(dimensions, finish, origin, mechanisms, seals and hob compatibility are stated as "to be confirmed").
+
 ## Template fixtures
 
-Six sample products (`fx-*`) with sample EUR prices exist only to test the grid, filters, sort,
-quick view and bag in mode A. They are labelled "Template fixture" in the UI, cannot be purchased,
-never appear in B/C, and must be deleted (or replaced by real products) before launch.
+The fixture mechanism (`fixture: true`, mode A only, test bag) remains in code and tests, but the
+six sample `fx-*` products were removed from the catalog once real names existed. To review bag
+layouts again, add a fixture record temporarily — never ship one.
