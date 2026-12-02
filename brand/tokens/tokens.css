@@ -1,0 +1,38 @@
+/* CROW & GRAIN design tokens — generated from tokens.json; keep both in sync. */
+:root {
+  --cg-espresso: #352516;
+  --cg-linen: #f1e4d3;
+  --cg-oak: #987555;
+  --cg-olive: #747b61;
+  --cg-clay: #ad7055;
+  --cg-paper: #f8f5ef;
+  --cg-chalk: #fdfbf7;
+  --cg-stone: #d8d0c3;
+  --cg-soil: #29251f;
+  --cg-muted: #746d62;
+
+  --cg-font-serif: 'Cormorant Garamond', 'Cormorant', Georgia, serif;
+  --cg-font-sans: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+
+  --cg-size-display: clamp(3.5rem, 1.6rem + 6vw, 7.5rem);
+  --cg-size-hero: clamp(3rem, 1.6rem + 4.4vw, 6rem);
+  --cg-size-h2: clamp(2.25rem, 1.5rem + 2.4vw, 4rem);
+  --cg-size-h3: clamp(1.625rem, 1.3rem + 1vw, 2.5rem);
+  --cg-size-product: clamp(1.5rem, 1.3rem + 0.6vw, 2.125rem);
+  --cg-size-body: clamp(1rem, 0.95rem + 0.15vw, 1.125rem);
+  --cg-size-ui: 0.875rem;
+  --cg-size-label: 0.75rem;
+
+  --cg-space-1: 4px;  --cg-space-2: 8px;  --cg-space-3: 12px; --cg-space-4: 16px;
+  --cg-space-5: 24px; --cg-space-6: 32px; --cg-space-7: 48px; --cg-space-8: 64px;
+  --cg-space-9: 96px; --cg-space-10: 128px; --cg-space-11: 192px;
+
+  --cg-gutter: clamp(16px, 2vw, 32px);
+  --cg-max: 1680px;
+  --cg-measure: 68ch;
+  --cg-radius: 2px;
+
+  --cg-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --cg-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --cg-dur-fast: 160ms; --cg-dur-base: 280ms; --cg-dur-slow: 600ms; --cg-dur-reveal: 900ms;
+}
