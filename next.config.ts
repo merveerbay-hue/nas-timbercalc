@@ -3,7 +3,8 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  images: { formats: ['image/avif', 'image/webp'] },
+  // PREVIEW_SNAPSHOT=1 serves image files directly so a static snapshot can be mirrored.
+  images: { formats: ['image/avif', 'image/webp'], unoptimized: process.env.PREVIEW_SNAPSHOT === '1' },
   async headers() {
     return [
       {
