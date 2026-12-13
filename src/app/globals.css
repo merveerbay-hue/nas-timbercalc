@@ -2,23 +2,23 @@
 
 /* ── Design tokens (mirrors brand/tokens/tokens.json) ─────────────────── */
 @theme {
-  --color-espresso: #352516;
-  --color-linen: #f1e4d3;
-  --color-oak: #987555;
-  --color-olive: #747b61;
-  --color-clay: #ad7055;
-  --color-paper: #f8f5ef;
-  --color-chalk: #fdfbf7;
-  --color-stone: #d8d0c3;
-  --color-soil: #29251f;
-  --color-muted: #746d62;
-  /* Accessible text variants of accents (≥ 4.5:1 on paper) */
-  --color-oak-ink: #7a5b3f;
-  --color-olive-ink: #5c634b;
-  --color-clay-ink: #8c533b;
+  /* Palette: two warm creams, one ink, one earth tone (after charles.fr) */
+  --color-espresso: #1f1c13; /* ink — text, dark surfaces */
+  --color-soil: #1f1c13;
+  --color-paper: #fbf7f2; /* page and header */
+  --color-chalk: #fffcf8; /* panels, menus, light text on images */
+  --color-linen: #fffcf8;
+  --color-stone: #e6e0d6;
+  --color-muted: #675e49; /* secondary text, inactive states */
+  --color-oak: #675e49;
+  --color-olive: #675e49;
+  --color-clay: #675e49;
+  --color-oak-ink: #675e49;
+  --color-olive-ink: #675e49;
+  --color-clay-ink: #675e49;
 
-  --font-serif: var(--font-cormorant), var(--font-cormorant-ext), Georgia, serif;
-  --font-sans: var(--font-manrope), var(--font-manrope-ext), 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: var(--font-garamond), var(--font-garamond-ext), Georgia, serif;
+  --font-sans: var(--font-garamond), var(--font-garamond-ext), Georgia, serif;
 
   --text-display: clamp(3.25rem, 1.4rem + 6.2vw, 7.5rem);
   --text-display--line-height: 0.92;
@@ -32,9 +32,9 @@
   --text-product--line-height: 1.1;
   --text-body: clamp(1rem, 0.95rem + 0.15vw, 1.125rem);
   --text-body--line-height: 1.65;
-  --text-ui: 0.875rem;
+  --text-ui: 1rem;
   --text-ui--line-height: 1.4;
-  --text-label: 0.75rem;
+  --text-label: 0.9375rem;
   --text-label--line-height: 1.3;
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
@@ -48,7 +48,7 @@
 
 :root {
   --gutter: clamp(1rem, 2.4vw, 2.5rem);
-  --header-h: 4.5rem;
+  --header-h: 3.75rem;
   --dur-fast: 160ms;
   --dur-base: 280ms;
   --dur-slow: 600ms;
@@ -70,7 +70,6 @@
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-feature-settings: 'ss01' on;
   }
   ::selection {
     background: var(--color-espresso);
@@ -91,11 +90,59 @@
     appearance: none;
   }
   dialog::backdrop {
-    background: rgb(41 37 31 / 0.5);
+    background: rgb(31 28 19 / 0.35);
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-h: 7.5rem;
   }
 }
 
 @layer components {
+  /* ── Header & menu ─────────────────────────────────────────────────── */
+  .nav-x {
+    padding-inline: 1.875rem;
+  }
+  .nav-fade {
+    transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding-inline: 1.25rem;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+  .nav-dim {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .nav-dim.is-on {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .nav-slide {
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
   .container-cg {
     width: 100%;
     max-width: 105rem;
@@ -122,10 +169,10 @@
 
   .label {
     font-family: var(--font-sans);
-    font-size: var(--text-label);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.375;
+    letter-spacing: 0;
+    font-weight: 400;
   }
 
   .serif {
@@ -173,10 +220,9 @@
     gap: 0.75rem;
     min-height: 3rem;
     padding: 0 1.75rem;
-    font-size: var(--text-label);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0;
+    font-weight: 400;
     border: 1px solid currentColor;
     border-radius: 1px;
     transition:

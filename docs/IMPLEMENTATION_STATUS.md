@@ -32,6 +32,8 @@ commerce adapter. It is private, not deployed, not indexed and cannot take order
 
 - Home page rebuilt as ten scroll scenes (sticky hero film, hairline grid scene, stacking step cards, philosophy lines, journal carousel, FAQ accordion) — see DESIGN_SYSTEM.md › Scroll scenes. Verified: no console errors, no horizontal overflow at 1440/390, axe 0 violations on 9 pages.
 
+- Web palette and type changed to a two-cream / ink / earth-tone palette with EB Garamond throughout; header and menu rebuilt (two-row desktop header with drop-down panels, six-dot mobile menu with sliding sub-menus) — see BRAND_GUIDELINES.md › Colour, Typography, Menu. Logo files keep their original colour.
+
 ## Mocked / placeholder
 
 - All product, editorial and market content (`src/content/`) — to move to the CMS.

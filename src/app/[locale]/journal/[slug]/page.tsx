@@ -48,7 +48,7 @@ export default async function ArticlePage({ params }: Params) {
         <Link href={`/${locale}/journal`} className="label link-quiet text-muted">← Journal</Link>
         <div className="mx-auto mt-12 max-w-[56rem] text-center">
           <p className="label text-muted">
-            {article.category} · <span className="num">{article.readingMinutes} {dict.common.minutes}</span>
+            {article.category.charAt(0).toUpperCase() + article.category.slice(1)} · <span className="num">{article.readingMinutes} {dict.common.minutes}</span>
             {article.publishedAt && <> · {formatDate(article.publishedAt, locale)}</>}
           </p>
           <h1 className="serif mt-6 text-hero font-light">{t(article.title, locale)}</h1>

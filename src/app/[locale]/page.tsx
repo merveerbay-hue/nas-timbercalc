@@ -223,7 +223,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       </section>
 
       {/* ── 08 Journal: colour field with a card carousel ────────────────── */}
-      <section aria-labelledby="journal-title" className="bg-oak py-24 text-espresso sm:py-32">
+      <section aria-labelledby="journal-title" className="bg-oak py-24 text-chalk sm:py-32">
         <div className="container-cg flex flex-wrap items-end justify-between gap-8">
           <h2 id="journal-title" className="serif text-display font-light"><SplitText text={L(home.journal.headline)} /></h2>
           <Link href={href('/journal')} className="serif text-h3 underline decoration-1 underline-offset-[6px]">{dict.common.viewAll}</Link>
@@ -234,7 +234,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               <li key={a.slug} className="w-[17.5rem] shrink-0 snap-start sm:w-[20rem]">
                 <Link href={href(`/journal/${a.slug}`)} className="jcard group flex h-full flex-col bg-espresso p-3 text-linen">
                   <span className="flex items-center justify-between">
-                    <span className="label px-1 text-linen/80">{a.category}</span>
+                    <span className="label px-1 text-linen/80">{a.category.charAt(0).toUpperCase() + a.category.slice(1)}</span>
                     <span className="flex h-7 w-7 items-center justify-center border border-linen/30 transition-colors duration-300 group-hover:bg-linen group-hover:text-espresso"><Icon name="arrow" size={14} /></span>
                   </span>
                   <span className="mt-3 block overflow-hidden">

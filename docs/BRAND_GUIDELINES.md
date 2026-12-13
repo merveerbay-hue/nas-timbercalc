@@ -54,26 +54,40 @@ PNGs are used at ≤ 2× their extracted resolution. See `brand/logo/README.md`.
 
 ## Colour
 
+Web palette (December 2026): two warm creams, one ink and one earth tone, adopted after the
+charles.fr reference. The logo files keep their original colour and are not recoloured.
+
 | Token | Hex | Role |
 | --- | --- | --- |
-| espresso | `#352516` | Primary text, dark sections |
-| linen | `#F1E4D3` | Warm neutral sections, text on dark |
-| paper | `#F8F5EF` | Default page background |
-| chalk | `#FDFBF7` | Raised surfaces, inputs |
-| stone | `#D8D0C3` | Hairlines, borders |
-| soil | `#29251F` | Footer, deepest sections |
-| muted | `#746D62` | Secondary text (4.7:1 on paper; use `#635C52` on linen) |
-| oak / olive / clay | `#987555` / `#747B61` / `#AD7055` | Family accents — fills, rules, large text only |
-| oak-ink / olive-ink / clay-ink | `#7A5B3F` / `#5C634B` / `#8C533B` | Accent text that must pass 4.5:1 |
+| espresso / soil | `#1F1C13` | Ink: text, dark sections, footer, buttons |
+| paper | `#FBF7F2` | Page and header background |
+| chalk / linen | `#FFFCF8` | Panels, drop-down menus, light text on ink and images |
+| muted | `#675E49` | Secondary text, inactive language, menu headings (6:1 on paper) |
+| oak / olive / clay (+ -ink) | `#675E49` | The single earth tone: accent panels and accent text |
+| stone | `#E6E0D6` | Hairlines, borders (derived tint) |
 
-Family accents: GRAIN, FEAST → oak · NEST, FORAGE, PURE → olive · RITUAL, STUDIO → clay.
+Previous palette, kept for print and packaging reference: espresso `#352516`, linen `#F1E4D3`,
+paper `#F8F5EF`, chalk `#FDFBF7`, stone `#D8D0C3`, soil `#29251F`, muted `#746D62`,
+oak `#987555`, olive `#747B61`, clay `#AD7055`.
 
 ## Typography
 
-- **Cormorant Garamond** (serif) — display, headlines, product names, pull quotes. Light/regular weights, generous size.
-- **Manrope** (sans) — UI, body, labels. Labels are uppercase, 12 px, tracking 0.16 em.
+- **EB Garamond** (SIL Open Font License) — one family for everything: headlines, body, interface.
+- Interface and labels: 16 px, sentence case, no tracking (menu on mobile 15 px).
 - Numbers in specifications and prices use tabular lining figures.
-- Both fonts are self-hosted (OFL) with Latin + Latin Extended subsets (Turkish ğ ş ı İ, German ß ä ö ü).
+- Self-hosted variable font (400–800, roman and italic) with Latin + Latin Extended subsets
+  (Turkish ğ ş ı İ, German ß ä ö ü).
+
+## Menu
+
+- Desktop: two 60 px rows on paper — search with label (left), wordmark (centre), languages
+  `En | Tr | De` with account, wishlist and bag (right); primary links centred in the second row with a
+  1 px underline on hover/open. Drop-downs are full-width chalk panels: muted heading in a 200 px
+  column, then link columns at a 42 px rhythm; the page behind dims to ink at 35 %.
+- Mobile: one 60 px row — six-dot menu mark (3 × 2 grid of 2 px squares) at 30 px from the edge,
+  wordmark centred, search and bag right. The menu opens full screen on chalk with a 10 px cross;
+  sections with children show a chevron and slide in sideways (0.5 s, `cubic-bezier(0.4,0,0.2,1)`).
+- Colour and underline transitions: 0.5 s, `cubic-bezier(0.4,0,0.2,1)`.
 
 ## Imagery (summary)
 

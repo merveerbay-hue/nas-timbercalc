@@ -5,45 +5,99 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { Wordmark } from '@/components/ui/Logo';
-import { Media } from '@/components/ui/Media';
-import type { MediaPlaceholder } from '@/lib/types';
+import { LOCALES, type Locale } from '@/i18n/config';
 import { useI18n } from './i18n-context';
-import { LocaleSwitcher } from './LocaleSwitcher';
 import { useStore } from './store';
 
 export type NavFamily = { key: string; name: string; description: string; planned: boolean };
 
-type Panel = 'shop' | 'collections' | null;
+type Panel = 'shop' | 'collections';
+type NavLink = { label: string; path: string };
+type NavItem = { label: string; path: string; panel?: Panel };
 
-const FEATURE: MediaPlaceholder = {
-  kind: 'placeholder',
-  shotId: 'NAV-FOLD',
-  tone: 'walnut',
-  aspect: '4/5',
-  brief: 'ROOTS — FOLD elevated, three-quarter view, soft window light.',
-};
+const swapLocale = (pathname: string, next: Locale) => pathname.replace(/^\/(en|tr|de)(?=\/|$)/, `/${next}`);
+
+/** Six-dot menu mark: a 3 × 2 grid of 2 px squares. */
+function MenuDots() {
+  return (
+    <span className="grid h-2 w-3.5 grid-cols-3 gap-1" aria-hidden="true">
+      {Array.from({ length: 6 }, (_, i) => (
+        <span key={i} className="h-0.5 w-0.5 bg-current" />
+      ))}
+    </span>
+  );
+}
+
+function Chevron({ back = false }: { back?: boolean }) {
+  return (
+    <svg width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true" className={back ? 'rotate-180' : undefined}>
+      <path d="M1 1l4 4-4 4" />
+    </svg>
+  );
+}
+
+function Languages({ className = '' }: { className?: string }) {
+  const { locale } = useI18n();
+  const pathname = usePathname();
+  return (
+    <ul className={`flex items-center ${className}`}>
+      {LOCALES.map((l, i) => (
+        <li key={l} className="flex items-center">
+          {i > 0 && <span className="px-1.5 text-muted" aria-hidden="true">|</span>}
+          <Link
+            href={swapLocale(pathname, l)}
+            hrefLang={l}
+            lang={l}
+            aria-current={l === locale ? 'true' : undefined}
+            className={`nav-fade ${l === locale ? 'text-espresso' : 'text-muted hover:text-espresso'}`}
+          >
+            {l.charAt(0).toUpperCase() + l.slice(1)}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function Header({ families, modeBanner }: { families: NavFamily[]; modeBanner: boolean }) {
   const { locale, dict } = useI18n();
   const pathname = usePathname();
   const { bag, wishlist, setBagOpen, setSearchOpen } = useStore();
-  const [panel, setPanel] = useState<Panel>(null);
-  const [scrolled, setScrolled] = useState(false);
+  const [panel, setPanel] = useState<Panel | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [subPanel, setSubPanel] = useState<Panel | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const isHome = pathname === `/${locale}`;
-  const overlay = isHome && !scrolled && panel === null;
   const bagCount = bag.reduce((sum, l) => sum + l.quantity, 0);
   const href = (path: string) => `/${locale}${path}`;
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const primary: NavItem[] = [
+    { label: dict.nav.shop, path: '/shop', panel: 'shop' },
+    { label: dict.nav.collections, path: '/collections/roots', panel: 'collections' },
+    { label: dict.nav.philosophy, path: '/philosophy' },
+    { label: dict.nav.journal, path: '/journal' },
+    { label: dict.nav.trade, path: '/trade' },
+  ];
+
+  const panels: Record<Panel, { title: string; columns: NavLink[][] }> = {
+    shop: {
+      title: dict.nav.shop,
+      columns: [
+        [
+          { label: dict.nav.allObjects, path: '/shop' },
+          { label: dict.nav.rituals, path: '/rituals' },
+          { label: dict.nav.materials, path: '/materials' },
+        ],
+        families.map((f) => ({ label: f.name.charAt(0) + f.name.slice(1).toLowerCase(), path: `/shop?family=${f.key}` })),
+      ],
+    },
+    collections: {
+      title: dict.nav.collections,
+      columns: [[{ label: 'ROOTS', path: '/collections/roots' }, { label: 'ROOTS — FOLD', path: '/products/roots-fold' }]],
+    },
+  };
 
   useEffect(() => {
     setPanel(null);
@@ -55,6 +109,7 @@ export function Header({ families, modeBanner }: { families: NavFamily[]; modeBa
     if (!dialog) return;
     if (menuOpen && !dialog.open) dialog.showModal();
     if (!menuOpen && dialog.open) dialog.close();
+    if (!menuOpen) setSubPanel(null);
   }, [menuOpen]);
 
   useEffect(() => {
@@ -73,186 +128,208 @@ export function Header({ families, modeBanner }: { families: NavFamily[]; modeBa
     closeTimer.current = setTimeout(() => setPanel(null), 140);
   };
 
-  const ink = overlay ? 'text-linen' : 'text-espresso';
-  const primary = [
-    { key: 'shop' as const, label: dict.nav.shop, path: '/shop' },
-    { key: 'collections' as const, label: dict.nav.collections, path: '/collections/roots' },
-    { key: null, label: dict.nav.philosophy, path: '/philosophy' },
-    { key: null, label: dict.nav.journal, path: '/journal' },
-    { key: null, label: dict.nav.trade, path: '/trade' },
-  ];
+  const iconBtn = 'relative flex h-11 w-11 items-center justify-center';
+  const bagButton = (
+    <button type="button" className={`${iconBtn} -mr-3 lg:-mr-3`} aria-label={`${dict.nav.bag} (${bagCount})`} onClick={() => setBagOpen(true)}>
+      <Icon name="bag" size={18} />
+      {bagCount > 0 && <span className="num absolute right-1 top-1.5 text-[12px]">{bagCount}</span>}
+    </button>
+  );
 
   return (
     <>
-      <a href="#main" className="label fixed left-4 top-4 z-[100] -translate-y-24 bg-espresso px-4 py-3 text-linen focus:translate-y-0">
+      <a href="#main" className="fixed left-4 top-4 z-[100] -translate-y-24 bg-espresso px-4 py-3 text-chalk focus:translate-y-0">
         {dict.nav.skip}
       </a>
-      {modeBanner && (
-        <div className="label relative z-50 bg-soil px-4 py-2 text-center text-linen/80">{dict.mode.banner}</div>
-      )}
+      {modeBanner && <div className="relative z-50 bg-espresso px-4 py-2 text-center text-[13px] text-chalk">{dict.mode.banner}</div>}
+
       <header
-        className={`sticky top-0 z-40 transition-colors duration-300 ${ink} ${overlay ? 'bg-transparent' : 'border-b border-espresso/10 bg-paper/95 backdrop-blur-[2px]'}`}
+        className="sticky top-0 z-40 bg-paper text-[16px] leading-[22px] text-espresso"
         style={isHome ? { marginBottom: 'calc(var(--header-h) * -1)' } : undefined}
         onMouseLeave={scheduleClose}
       >
-        <div className="container-cg grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center">
-          {/* Left: primary nav (desktop) / menu button (mobile) */}
-          <nav aria-label="Primary" className="flex items-center">
-            <button type="button" className="-ml-2 flex h-11 w-11 items-center justify-center lg:hidden" aria-label={dict.nav.menu} aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
-              <Icon name="menu" size={22} />
+        {/* Row 1: search · logo · languages and account */}
+        <div className="nav-x grid h-[3.75rem] grid-cols-[1fr_auto_1fr] items-center">
+          <div className="flex items-center">
+            <button type="button" className="flex h-11 w-11 items-center justify-start lg:hidden" aria-label={dict.nav.menu} aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
+              <MenuDots />
             </button>
-            <ul className="hidden items-center gap-7 lg:flex">
-              {primary.map((item) => (
-                <li key={item.path} onMouseEnter={() => (item.key ? open(item.key) : scheduleClose())}>
-                  {item.key ? (
+            <button type="button" className="nav-fade hidden min-h-11 items-center gap-2.5 hover:text-muted lg:flex" onClick={() => setSearchOpen(true)}>
+              <Icon name="search" size={15} />
+              {dict.nav.search}
+            </button>
+          </div>
+
+          <Link href={href('')} aria-label="crow & grain — home" className="block">
+            <Wordmark tone="espresso" width={140} priority />
+          </Link>
+
+          <div className="flex items-center justify-end">
+            <Languages className="mr-4 hidden lg:flex" />
+            <Link href={href('/account')} className={`${iconBtn} hidden lg:flex`} aria-label={dict.nav.account}>
+              <Icon name="account" size={18} />
+            </Link>
+            <Link href={href('/account#wishlist')} className={`${iconBtn} hidden lg:flex`} aria-label={`${dict.nav.wishlist} (${wishlist.length})`}>
+              <Icon name="heart" size={18} />
+              {wishlist.length > 0 && <span className="num absolute right-1 top-1.5 text-[12px]">{wishlist.length}</span>}
+            </Link>
+            <button type="button" className={`${iconBtn} lg:hidden`} aria-label={dict.nav.search} onClick={() => setSearchOpen(true)}>
+              <Icon name="search" size={15} />
+            </button>
+            {bagButton}
+          </div>
+        </div>
+
+        {/* Row 2: primary navigation (desktop) */}
+        <nav aria-label="Primary" className="hidden h-[3.75rem] justify-center lg:flex">
+          <ul className="flex">
+            {primary.map((item) => {
+              const current = pathname.startsWith(href(item.path.split('/').slice(0, 2).join('/')));
+              const active = item.panel ? panel === item.panel : false;
+              const cls = `nav-link nav-fade ${active || current ? 'is-active' : ''}`;
+              return (
+                <li key={item.path} className="flex" onMouseEnter={() => (item.panel ? open(item.panel) : scheduleClose())}>
+                  {item.panel ? (
                     <button
                       type="button"
-                      className={`label link-quiet flex min-h-11 items-center ${panel === item.key ? '!bg-[length:100%_1px]' : ''}`}
-                      aria-expanded={panel === item.key}
-                      aria-controls={`panel-${item.key}`}
-                      onClick={() => setPanel(panel === item.key ? null : item.key)}
-                      onFocus={() => open(item.key)}
+                      className={cls}
+                      aria-expanded={active}
+                      aria-controls={`panel-${item.panel}`}
+                      onClick={() => setPanel(active ? null : (item.panel ?? null))}
+                      onFocus={() => item.panel && open(item.panel)}
                     >
                       {item.label}
                     </button>
                   ) : (
-                    <Link href={href(item.path)} className="label link-quiet flex min-h-11 items-center" aria-current={pathname.startsWith(href(item.path)) ? 'page' : undefined}>
+                    <Link href={href(item.path)} className={cls} aria-current={current ? 'page' : undefined}>
                       {item.label}
                     </Link>
                   )}
                 </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        {/* Drop-down panels (desktop) */}
+        {(Object.keys(panels) as Panel[]).map((key) => (
+          <div
+            key={key}
+            id={`panel-${key}`}
+            hidden={panel !== key}
+            onMouseEnter={() => open(key)}
+            className="nav-drop absolute inset-x-0 top-full hidden bg-chalk lg:block"
+          >
+            <div className="nav-x flex gap-0 pb-24 pt-10">
+              <p className="w-[12.5rem] shrink-0 text-muted">{panels[key].title}</p>
+              {panels[key].columns.map((col, ci) => (
+                <ul key={ci} className="w-[15rem] space-y-5 leading-[22px]">
+                  {col.map((l) => (
+                    <li key={l.path}>
+                      <Link href={href(l.path)} className="nav-fade hover:text-muted">{l.label}</Link>
+                    </li>
+                  ))}
+                </ul>
               ))}
-            </ul>
-          </nav>
-
-          <Link href={href('')} aria-label="crow & grain — home" className="block px-4">
-            <span className="hidden sm:block">
-              <Wordmark tone={overlay ? 'linen' : 'espresso'} width={176} priority />
-            </span>
-            <span className="block sm:hidden">
-              <Wordmark tone={overlay ? 'linen' : 'espresso'} width={132} priority />
-            </span>
-          </Link>
-
-          <div className="flex items-center justify-end gap-1 sm:gap-2">
-            <button type="button" className="flex h-11 w-11 items-center justify-center" aria-label={dict.nav.search} onClick={() => setSearchOpen(true)}>
-              <Icon name="search" />
-            </button>
-            <div className="hidden lg:block">
-              <LocaleSwitcher compact />
-            </div>
-            <Link href={href('/account')} className="hidden h-11 w-11 items-center justify-center sm:flex" aria-label={dict.nav.account}>
-              <Icon name="account" />
-            </Link>
-            <Link href={href('/account#wishlist')} className="relative hidden h-11 w-11 items-center justify-center sm:flex" aria-label={`${dict.nav.wishlist} (${wishlist.length})`}>
-              <Icon name="heart" />
-              {wishlist.length > 0 && <span className="num absolute right-1.5 top-2">{wishlist.length}</span>}
-            </Link>
-            <button type="button" className="relative -mr-2 flex h-11 w-11 items-center justify-center" aria-label={`${dict.nav.bag} (${bagCount})`} onClick={() => setBagOpen(true)}>
-              <Icon name="bag" />
-              {bagCount > 0 && <span className="num absolute right-1.5 top-2">{bagCount}</span>}
-            </button>
-          </div>
-        </div>
-
-        {/* Mega menu panels */}
-        <div
-          id="panel-shop"
-          hidden={panel !== 'shop'}
-          onMouseEnter={() => open('shop')}
-          className="absolute inset-x-0 top-full border-b border-espresso/10 bg-paper text-espresso"
-        >
-          <div className="container-cg grid-editorial py-12">
-            <div className="col-span-3">
-              <p className="label text-muted">{dict.nav.shop}</p>
-              <Link href={href('/shop')} className="serif mt-4 block text-h3 link-quiet w-fit">{dict.nav.allObjects}</Link>
-              <Link href={href('/rituals')} className="mt-3 block text-ui link-quiet w-fit">{dict.nav.rituals}</Link>
-              <Link href={href('/materials')} className="mt-2 block text-ui link-quiet w-fit">{dict.nav.materials}</Link>
-            </div>
-            <div className="col-span-6">
-              <p className="label text-muted">{dict.nav.families}</p>
-              <ul className="mt-4 grid grid-cols-2 gap-x-8 gap-y-5">
-                {families.map((f) => (
-                  <li key={f.key}>
-                    <Link href={href(`/shop?family=${f.key}`)} className="group block">
-                      <span className="label tracking-[0.24em]">{f.name}</span>
-                      {f.planned && <span className="label ml-2 text-muted">· {dict.status.planned}</span>}
-                      <span className="mt-1 block text-ui text-muted group-hover:text-espresso">{f.description}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <Link href={href('/products/roots-fold')} className="group col-span-3 block">
-              <Media media={FEATURE} locale={locale} reveal={false} sizes="20vw" />
-              <p className="label mt-3">ROOTS — FOLD</p>
-              <p className="text-ui text-muted">{dict.status.prototype}</p>
-            </Link>
-          </div>
-        </div>
-        <div
-          id="panel-collections"
-          hidden={panel !== 'collections'}
-          onMouseEnter={() => open('collections')}
-          className="absolute inset-x-0 top-full border-b border-espresso/10 bg-paper text-espresso"
-        >
-          <div className="container-cg grid-editorial py-12">
-            <Link href={href('/collections/roots')} className="group col-span-5 block">
-              <Media media={{ kind: 'placeholder', shotId: 'NAV-ROOTS', tone: 'oak', aspect: '16/9', brief: 'ROOTS collection still life.' }} locale={locale} reveal={false} sizes="40vw" />
-            </Link>
-            <div className="col-span-4 col-start-7 self-center">
-              <p className="label text-muted">Collection 01</p>
-              <Link href={href('/collections/roots')} className="serif mt-3 block text-h2 tracking-[0.06em]">ROOTS</Link>
-              <p className="serif mt-2 text-h3 italic text-muted">Rooted in nature. Refined for everyday life.</p>
-              <Link href={href('/collections/roots')} className="label link-cg mt-8 inline-block">{dict.common.explore}</Link>
             </div>
           </div>
-        </div>
+        ))}
       </header>
+
+      {/* Dimmed page behind an open drop-down */}
+      <div
+        aria-hidden="true"
+        className={`nav-dim fixed inset-0 z-30 hidden bg-espresso/35 lg:block ${panel ? 'is-on' : ''}`}
+        onMouseEnter={() => setPanel(null)}
+      />
 
       {/* Mobile navigation */}
       <dialog
         ref={dialogRef}
         aria-label={dict.nav.menu}
         onClose={() => setMenuOpen(false)}
-        className="m-0 h-dvh max-h-none w-full max-w-none bg-paper p-0 text-espresso"
+        className="m-0 h-dvh max-h-none w-full max-w-none bg-chalk p-0 text-[15px] leading-5 text-espresso backdrop:bg-transparent"
       >
         <div className="flex h-full flex-col">
-          <div className="container-cg flex h-[var(--header-h)] items-center justify-between border-b border-espresso/10">
-            <Wordmark width={132} />
-            <button type="button" className="-mr-2 flex h-11 w-11 items-center justify-center" aria-label={dict.nav.close} onClick={() => setMenuOpen(false)}>
-              <Icon name="close" size={22} />
+          <div className="nav-x grid h-[3.75rem] shrink-0 grid-cols-[1fr_auto_1fr] items-center bg-paper">
+            <button type="button" className="flex h-11 w-11 items-center justify-start" aria-label={dict.nav.close} onClick={() => setMenuOpen(false)}>
+              <svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor" strokeWidth="1" aria-hidden="true">
+                <path d="M.5.5l9 9M9.5.5l-9 9" />
+              </svg>
             </button>
+            <Link href={href('')} aria-label="crow & grain — home" className="block">
+              <Wordmark width={140} />
+            </Link>
+            <div className="flex justify-end">
+              <button
+                type="button"
+                className="flex h-11 w-11 items-center justify-end"
+                aria-label={dict.nav.search}
+                onClick={() => {
+                  setMenuOpen(false);
+                  setSearchOpen(true);
+                }}
+              >
+                <Icon name="search" size={15} />
+              </button>
+            </div>
           </div>
-          <nav aria-label="Mobile" className="container-cg flex-1 overflow-y-auto py-8">
-            <ul className="space-y-1">
-              {primary.map((item) => (
-                <li key={item.path}>
-                  <Link href={href(item.path)} className="serif block py-2 text-[2.25rem] leading-tight">{item.label}</Link>
-                </li>
-              ))}
-              <li>
-                <Link href={href('/rituals')} className="serif block py-2 text-[2.25rem] leading-tight">{dict.nav.rituals}</Link>
-              </li>
-            </ul>
-            <p className="label mt-10 text-muted">{dict.nav.families}</p>
-            <ul className="mt-4 grid grid-cols-2 gap-3">
-              {families.map((f) => (
-                <li key={f.key}>
-                  <Link href={href(`/shop?family=${f.key}`)} className="label flex min-h-11 items-center tracking-[0.22em]">{f.name}</Link>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10 grid grid-cols-2 gap-3 border-t border-espresso/10 pt-6 text-ui">
-              <Link href={href('/account')} className="flex min-h-11 items-center gap-3"><Icon name="account" />{dict.nav.account}</Link>
-              <Link href={href('/account#wishlist')} className="flex min-h-11 items-center gap-3"><Icon name="heart" />{dict.nav.wishlist}</Link>
-              <Link href={href('/materials')} className="flex min-h-11 items-center">{dict.nav.materials}</Link>
-              <Link href={href('/care')} className="flex min-h-11 items-center">{dict.nav.care}</Link>
+
+          <div className="relative flex-1 overflow-hidden">
+            <div className={`nav-slide flex h-full w-[200%] ${subPanel ? '-translate-x-1/2' : ''}`}>
+              {/* Level 1 */}
+              <nav aria-label="Mobile" className="nav-x h-full w-1/2 overflow-y-auto overscroll-contain pt-8" inert={subPanel !== null}>
+                <ul>
+                  {primary.map((item) => (
+                    <li key={item.path}>
+                      {item.panel ? (
+                        <button type="button" className="flex min-h-11 w-full items-center justify-between text-[15px]" onClick={() => setSubPanel(item.panel ?? null)}>
+                          {item.label}
+                          <Chevron />
+                        </button>
+                      ) : (
+                        <Link href={href(item.path)} className="flex min-h-11 items-center text-[15px]">
+                          {item.label}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+                <Languages className="mt-3 min-h-11 text-[15px]" />
+                <div className="mt-1 flex items-center gap-6 text-[15px]">
+                  <Link href={href('/account')} className="flex min-h-11 items-center gap-2.5">
+                    <Icon name="account" size={16} />
+                    {dict.nav.account}
+                  </Link>
+                  <Link href={href('/account#wishlist')} className="flex min-h-11 items-center gap-2.5">
+                    <Icon name="heart" size={16} />
+                    {dict.nav.wishlist}
+                  </Link>
+                </div>
+              </nav>
+
+              {/* Level 2 */}
+              <div className="nav-x h-full w-1/2 overflow-y-auto overscroll-contain pt-8" inert={subPanel === null}>
+                {subPanel && (
+                  <>
+                    <button type="button" className="flex min-h-11 items-center gap-3 text-[15px] text-muted" onClick={() => setSubPanel(null)}>
+                      <Chevron back />
+                      {panels[subPanel].title}
+                    </button>
+                    <ul className="mt-2">
+                      {panels[subPanel].columns.flat().map((l) => (
+                        <li key={l.path}>
+                          <Link href={href(l.path)} className="flex min-h-11 items-center text-[15px]">
+                            {l.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
             </div>
-            <div className="mt-8">
-              <LocaleSwitcher />
-            </div>
-          </nav>
+          </div>
         </div>
       </dialog>
     </>
