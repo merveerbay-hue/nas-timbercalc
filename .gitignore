@@ -7,3 +7,6 @@ next-env.d.ts
 .env.local
 .env*.local
 qa/screenshots/tmp
+
+# Admin panel content store and uploads (server disk, never committed)
+.data

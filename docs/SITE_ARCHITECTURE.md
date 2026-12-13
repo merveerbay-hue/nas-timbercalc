@@ -68,8 +68,12 @@ Mode is read at build time for static pages → changing it requires a rebuild.
   domain) and a strict CSP with nonces are launch tasks.
 - Server actions validate input, use a honeypot and an **in-memory** rate limit (per instance —
   replace with a shared store such as Upstash/Redis before mode B).
-- No admin routes exist in the app. Content and commerce administration are delegated to the CMS
-  and commerce back-office (both behind their own SSO); any future `/admin` must sit behind auth.
+- `/admin` is a built-in editing panel (products, journal, images) behind its own login
+  (ADMIN_USER / ADMIN_PASSWORD, HMAC-signed httpOnly SameSite=Strict session cookie, 8 h) on top of
+  the mode A preview password. Middleware gates every `/admin` route and every server action
+  re-checks the session. Edits are stored as a JSON overlay on the server disk
+  (`src/lib/admin/store.ts`), applied when the commerce/CMS adapters read content, with a history
+  snapshot before each save. Prices, stock and checkout are not editable there. See ADMIN_PANEL.md.
 - Privileged tokens (`SHOPIFY_STOREFRONT_PRIVATE_TOKEN`, `SANITY_READ_TOKEN`) are only read in
   `server-only` modules.
 

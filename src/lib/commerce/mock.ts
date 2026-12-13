@@ -1,6 +1,7 @@
 import { collections, products } from '@/content/catalog';
 import { getModeFlags } from '@/config/site';
 import { isVisible } from '@/lib/lifecycle';
+import { applyProductEdits } from '@/lib/admin/store';
 import type { CommerceAdapter } from './types';
 
 export const mockCommerce: CommerceAdapter = {
@@ -8,7 +9,7 @@ export const mockCommerce: CommerceAdapter = {
   live: false,
   async listProducts() {
     const flags = getModeFlags();
-    return products.filter((p) => isVisible(p, flags));
+    return applyProductEdits(products).filter((p) => isVisible(p, flags));
   },
   async getProduct(slug) {
     return (await this.listProducts()).find((p) => p.slug === slug);

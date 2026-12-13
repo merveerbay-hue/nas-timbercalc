@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { DEFAULT_LOCALE, isLocale } from '@/i18n/config';
+import { ADMIN_COOKIE, adminConfig, verifySessionToken } from '@/lib/admin/session';
 
 const mode = () => (process.env.SITE_MODE === 'B' || process.env.SITE_MODE === 'C' ? process.env.SITE_MODE : 'A');
 
@@ -45,11 +46,39 @@ const preferredLocale = (request: NextRequest) => {
   return DEFAULT_LOCALE;
 };
 
-export function middleware(request: NextRequest) {
+/**
+ * /admin is protected by its own login (ADMIN_USER / ADMIN_PASSWORD), on top of
+ * the mode A preview password. Fails closed when admin credentials are not set.
+ */
+const adminGate = async (request: NextRequest): Promise<NextResponse> => {
+  const { pathname } = request.nextUrl;
+  const config = adminConfig();
+  const isLogin = pathname === '/admin/login';
+  let response: NextResponse;
+  if (!config.ready) {
+    response = isLogin ? NextResponse.next() : NextResponse.redirect(new URL('/admin/login', request.url));
+  } else {
+    const ok = await verifySessionToken(request.cookies.get(ADMIN_COOKIE)?.value, config.user, config.secret);
+    if (ok && isLogin) response = NextResponse.redirect(new URL('/admin', request.url));
+    else if (ok || isLogin) response = NextResponse.next();
+    else response = NextResponse.redirect(new URL('/admin/login', request.url));
+  }
+  response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  response.headers.set('Cache-Control', 'no-store');
+  return response;
+};
+
+export async function middleware(request: NextRequest) {
   const denied = checkPreviewAuth(request);
   if (denied) return denied;
 
   const { pathname } = request.nextUrl;
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) return adminGate(request);
+  if (pathname.startsWith('/media/')) {
+    const media = NextResponse.next();
+    if (mode() !== 'C') media.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+    return media;
+  }
   const first = pathname.split('/')[1];
   let response: NextResponse;
 
@@ -70,6 +99,6 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next|api|brand|favicon.ico|icon.png|apple-icon.png|.*\\.(?:png|jpg|jpeg|webp|avif|svg|ico|woff2?|txt|xml)$).*)', '/robots.txt', '/sitemap.xml'],
+  matcher: ['/((?!_next|api|brand|favicon.ico|icon.png|apple-icon.png|.*\\.(?:png|jpg|jpeg|webp|avif|svg|ico|woff2?|txt|xml)$).*)', '/media/:path*', '/robots.txt', '/sitemap.xml'],
 };
 

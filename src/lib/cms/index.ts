@@ -4,6 +4,7 @@ import { careGuides, journal, materials, policies, rituals } from '@/content/edi
 import { markets } from '@/content/markets';
 import { getModeFlags } from '@/config/site';
 import { isVisible } from '@/lib/lifecycle';
+import { applyArticleEdits } from '@/lib/admin/store';
 
 /**
  * Content repository (brief §36). Backed by mock content today; a headless CMS
@@ -22,9 +23,8 @@ export const cms = {
   materials: () => visible(materials),
   material: (slug: string) => visible(materials).find((m) => m.slug === slug),
   rituals: () => visible(rituals),
-  journal: () =>
-    visible(journal),
-  article: (slug: string) => visible(journal).find((a) => a.slug === slug),
+  journal: () => visible(applyArticleEdits(journal)),
+  article: (slug: string) => visible(applyArticleEdits(journal)).find((a) => a.slug === slug),
   careGuides: () => visible(careGuides),
   careGuide: (slug: string) => visible(careGuides).find((g) => g.slug === slug),
   policies: () => policies,

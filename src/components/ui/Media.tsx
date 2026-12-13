@@ -1,7 +1,12 @@
+'use client';
+
 import Image from 'next/image';
 import type { Locale } from '@/i18n/config';
 import { t } from '@/i18n/config';
 import type { Media as MediaType, MediaPlaceholder } from '@/lib/types';
+import { useMediaOverride } from './MediaOverrides';
+
+const CONCEPT: Record<Locale, string> = { en: 'Concept image', tr: 'Konsept görsel', de: 'Konzeptbild' };
 
 type Tone = MediaPlaceholder['tone'];
 
@@ -73,6 +78,28 @@ type Props = {
 
 export function Media({ media, locale, notes = false, className = '', sizes = '100vw', priority, fill, reveal = true, caption = true, captionHidden = false }: Props) {
   const aspect = media.kind === 'placeholder' && !fill ? { aspectRatio: media.aspect } : undefined;
+  const uploaded = useMediaOverride(media.kind === 'placeholder' ? media.shotId : undefined);
+
+  if (media.kind === 'placeholder' && uploaded) {
+    return (
+      <figure className={`group relative overflow-hidden ${fill ? 'h-full w-full' : ''} ${className}`} style={aspect} data-reveal={reveal ? 'image' : undefined}>
+        <Image
+          src={uploaded.src}
+          alt={t(uploaded.alt, locale)}
+          fill
+          unoptimized
+          sizes={sizes}
+          priority={priority}
+          className="media-zoom object-cover"
+        />
+        {uploaded.concept && (
+          <figcaption className="absolute bottom-2 left-2 z-[2] bg-chalk/90 px-2 py-0.5 text-[12px] leading-5 text-espresso">
+            {CONCEPT[locale]}
+          </figcaption>
+        )}
+      </figure>
+    );
+  }
 
   if (media.kind === 'image') {
     return (

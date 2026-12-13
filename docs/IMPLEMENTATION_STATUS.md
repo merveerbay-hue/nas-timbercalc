@@ -34,6 +34,8 @@ commerce adapter. It is private, not deployed, not indexed and cannot take order
 
 - Web palette and type changed to a two-cream / ink / earth-tone palette with EB Garamond throughout; header and menu rebuilt (two-row desktop header with drop-down panels, six-dot mobile menu with sliding sub-menus) — see BRAND_GUIDELINES.md › Colour, Typography, Menu. Logo files keep their original colour.
 
+- Admin panel at `/admin` (Turkish UI): edit products, journal articles and upload images by shot ID with a concept-image label; separate login, history snapshots, no delete — see ADMIN_PANEL.md. Verified end to end (login, wrong password, edit → site updates, upload incl. rejected file, logout) and axe 0 violations on all admin pages.
+
 ## Mocked / placeholder
 
 - All product, editorial and market content (`src/content/`) — to move to the CMS.

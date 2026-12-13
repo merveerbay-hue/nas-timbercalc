@@ -10,7 +10,9 @@ import { I18nProvider } from '@/components/layout/i18n-context';
 import { SearchOverlay } from '@/components/layout/SearchOverlay';
 import { StoreProvider, type ProductSummary } from '@/components/layout/store';
 import { Scenes } from '@/components/motion/Scenes';
+import { MediaOverridesProvider } from '@/components/ui/MediaOverrides';
 import { Reveal } from '@/components/ui/Reveal';
+import { mediaOverrides } from '@/lib/admin/store';
 import { getModeFlags, siteUrl } from '@/config/site';
 import { PREVIEW_MARKET, markets } from '@/content/markets';
 import { isLocale, LOCALES, t, type Locale } from '@/i18n/config';
@@ -96,6 +98,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body className="min-h-dvh">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <I18nProvider locale={locale} dict={dict}>
+          <MediaOverridesProvider value={mediaOverrides()}>
           <StoreProvider products={summaries} search={search} checkoutEnabled={flags.checkoutEnabled}>
             <Header families={navFamilies} modeBanner={flags.mode === 'A'} />
             <main id="main" tabIndex={-1} className="focus:outline-none">
@@ -107,6 +110,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <Reveal />
             <Scenes />
           </StoreProvider>
+          </MediaOverridesProvider>
         </I18nProvider>
       </body>
     </html>
