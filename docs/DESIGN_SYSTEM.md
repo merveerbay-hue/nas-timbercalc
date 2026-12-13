@@ -75,3 +75,14 @@ disabled states. Purchase-related states are driven by `lib/lifecycle.ts`, never
 Slow, physical, sparing. Scroll reveals (fade + 20 px rise; images unmask from 6 % inset) via one
 `IntersectionObserver` (`ui/Reveal.tsx`). Only `opacity`, `transform` and `clip-path` animate.
 No parallax on text, no autoplaying sound, no scroll-jacking.
+
+## Scroll scenes (home page)
+
+The home page is told as ten scroll scenes. The motion vocabulary (sticky film, hairline grid, stacking cards, line-by-line principles) follows a reference studied for pacing only; code, copy, imagery and colours are our own.
+
+- **Runtime**: `components/motion/Scenes.tsx` — one rAF-throttled scroll listener writes CSS variables: `--p` (0→1) on `[data-scene]` (progress through a tall sticky section) and `[data-inview]` (progress across the viewport), `data-step` when `data-steps` is set, and `--cover` on each `[data-stack] > *` (how far the next card has covered it). All visual work is CSS `transform`/`opacity` driven by those variables. Adds `scenes-ready` to `<html>`.
+- **Easing**: `--ease-expo` `cubic-bezier(0.16,1,0.3,1)` for reveals and scenes; `--ease-spring` `cubic-bezier(0.16,1.08,0.38,0.98)` for small toggles; page enter is a 1 s opacity fade (`app/[locale]/template.tsx`).
+- **Text**: `SplitText` masks each word and rises it (`mode="load"` on the hero, `mode="reveal"` on section headlines). Screen readers get the whole sentence once (sr-only copy; the split copy is `aria-hidden`).
+- **Scenes**: 1 hero film settles from 110 % · 2 hairline grid, FOLD's three states crossfade while caption cards travel through the cells · 3 signature film, then step cards stack and recede · 4 ROOTS card, picture grows · 5 material library · 6 philosophy, headline yields to principles line by line · 7 rituals · 8 journal carousel (keyboard arrows + buttons) · 9 FAQ with numbered accordion (grid-rows transition, `inert` when closed) · 10 waiting-list split.
+- **Fallbacks**: without JS every scene renders as static, readable content (state 0 visible, principles stacked). `prefers-reduced-motion` removes all scene transforms and word animation.
+- FOLD is shown only through the existing schematic and placeholder media; the mechanism is never drawn or animated.

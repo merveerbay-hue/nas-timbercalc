@@ -9,6 +9,7 @@ import { Header } from '@/components/layout/Header';
 import { I18nProvider } from '@/components/layout/i18n-context';
 import { SearchOverlay } from '@/components/layout/SearchOverlay';
 import { StoreProvider, type ProductSummary } from '@/components/layout/store';
+import { Scenes } from '@/components/motion/Scenes';
 import { Reveal } from '@/components/ui/Reveal';
 import { getModeFlags, siteUrl } from '@/config/site';
 import { PREVIEW_MARKET, markets } from '@/content/markets';
@@ -104,6 +105,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <BagDrawer />
             <SearchOverlay />
             <Reveal />
+            <Scenes />
           </StoreProvider>
         </I18nProvider>
       </body>

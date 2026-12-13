@@ -41,7 +41,7 @@ function Dim({ x1, y1, x2, y2, label, vertical = false }: { x1: number; y1: numb
   );
 }
 
-function Schematic({ state }: { state: State }) {
+export function Schematic({ state }: { state: State }) {
   const floor = PAD + ELEVATED;
   const left = PAD;
   const height = state === 'elevated' ? ELEVATED : FOLDED;

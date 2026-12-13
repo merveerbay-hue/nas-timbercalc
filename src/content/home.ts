@@ -15,6 +15,11 @@ type HomeContent = {
   philosophy: { kicker: Localized; headline: Localized; body: Localized<string[]>; principles: { title: Localized; text: Localized }[]; media: MediaPlaceholder };
   journal: { kicker: Localized; headline: Localized };
   newsletter: { kicker: Localized };
+  /** Hairline-grid scene: one object, three moments (scroll-driven). */
+  scenes: { kicker: Localized; headline: Localized; card: Localized; text: Localized; media: MediaPlaceholder }[];
+  /** Stacked cards over the signature film. */
+  steps: { step: Localized; title: Localized; meta: Localized; body: Localized; visual: 'folded' | 'elevated' | MediaPlaceholder }[];
+  faq: { kicker: Localized; headline: Localized; media: MediaPlaceholder; items: { q: Localized; a: Localized; link?: { href: string; label: Localized } }[] };
 };
 
 export const home: HomeContent = {
@@ -129,4 +134,112 @@ export const home: HomeContent = {
     headline: { en: 'Notes from the studio', tr: 'Stüdyodan notlar', de: 'Notizen aus dem Studio' },
   },
   newsletter: { kicker: { en: 'Correspondence', tr: 'Yazışma', de: 'Korrespondenz' } },
+  scenes: [
+    {
+      kicker: { en: 'Folded', tr: 'Katlı', de: 'Gefaltet' },
+      headline: { en: 'Prepare on it', tr: 'Üzerinde hazırla', de: 'Darauf vorbereiten' },
+      card: { en: 'Flat on the counter', tr: 'Tezgâhta düz', de: 'Flach auf der Arbeitsplatte' },
+      text: { en: 'A solid walnut board for bread, herbs and vegetables.', tr: 'Ekmek, yeşillik ve sebze için masif ceviz bir tahta.', de: 'Ein Brett aus massivem Nussbaum für Brot, Kräuter und Gemüse.' },
+      media: { kind: 'placeholder', shotId: 'FOLD-CFG-F', tone: 'walnut', aspect: '4/5', brief: 'Folded: flat on the counter as a preparation board. Real prototype.' },
+    },
+    {
+      kicker: { en: 'Elevated', tr: 'Yükseltilmiş', de: 'Erhöht' },
+      headline: { en: 'Lift it to serve', tr: 'Servis için yükselt', de: 'Zum Servieren anheben' },
+      card: { en: 'On its supports', tr: 'Ayakları üzerinde', de: 'Auf seinen Stützen' },
+      text: { en: 'The same surface, raised to the centre of the table.', tr: 'Aynı yüzey, masanın ortasına yükseltilmiş.', de: 'Dieselbe Fläche, erhoben in die Mitte des Tisches.' },
+      media: { kind: 'placeholder', shotId: 'FOLD-CFG-E', tone: 'oak', aspect: '4/5', brief: 'Elevated: on its supports at the centre of a set table. Real prototype.' },
+    },
+    {
+      kicker: { en: 'Shared', tr: 'Paylaşılan', de: 'Geteilt' },
+      headline: { en: 'Gather around it', tr: 'Etrafında buluş', de: 'Darum versammeln' },
+      card: { en: 'Within everyone’s reach', tr: 'Herkesin uzanabileceği yerde', de: 'In aller Reichweite' },
+      text: { en: 'Bread in the middle, hands from every side.', tr: 'Ortada ekmek, her yandan uzanan eller.', de: 'Brot in der Mitte, Hände von allen Seiten.' },
+      media: { kind: 'placeholder', shotId: 'FOLD-10', tone: 'linen', aspect: '4/5', brief: 'In use: bread being served on the elevated surface at a shared table, hands entering frame.' },
+    },
+  ],
+  steps: [
+    {
+      step: { en: 'Step 01', tr: 'Adım 01', de: 'Schritt 01' },
+      title: { en: 'Prepare', tr: 'Hazırla', de: 'Vorbereiten' },
+      meta: { en: 'Solid walnut · 35 mm top', tr: 'Masif ceviz · 35 mm tabla', de: 'Massiver Nussbaum · 35 mm Platte' },
+      body: {
+        en: 'Folded flat, FOLD is a broad walnut board that lives on the counter: bread, vegetables, herbs.',
+        tr: 'Katlıyken FOLD, tezgâhta yaşayan geniş bir ceviz tahtadır: ekmek, sebze, yeşillik.',
+        de: 'Flach gefaltet ist FOLD ein breites Nussbaumbrett, das auf der Arbeitsplatte lebt: Brot, Gemüse, Kräuter.',
+      },
+      visual: 'folded',
+    },
+    {
+      step: { en: 'Step 02', tr: 'Adım 02', de: 'Schritt 02' },
+      title: { en: 'Serve', tr: 'Servis et', de: 'Servieren' },
+      meta: { en: '≈ 155 mm elevated · target', tr: '≈ 155 mm yükseklik · hedef', de: '≈ 155 mm erhöht · Zielwert' },
+      body: {
+        en: 'Two folding supports lift the same surface into a serving piece at the centre of the table.',
+        tr: 'İki katlanır ayak, aynı yüzeyi masanın ortasında bir servis objesine dönüştürür.',
+        de: 'Zwei klappbare Stützen heben dieselbe Fläche zu einem Servierstück in der Tischmitte.',
+      },
+      visual: 'elevated',
+    },
+    {
+      step: { en: 'Step 03', tr: 'Adım 03', de: 'Schritt 03' },
+      title: { en: 'Fold away', tr: 'Katla, kaldır', de: 'Wegklappen' },
+      meta: { en: '≈ 45 mm folded · target', tr: '≈ 45 mm katlı · hedef', de: '≈ 45 mm gefaltet · Zielwert' },
+      body: {
+        en: 'Folded again, it slides onto a shelf — the way the floor table once leaned against the wall.',
+        tr: 'Yeniden katlandığında bir rafa kayar — tıpkı yer sofrasının bir zamanlar duvara yaslanması gibi.',
+        de: 'Wieder gefaltet, gleitet es ins Regal — so wie der Bodentisch einst an der Wand lehnte.',
+      },
+      visual: { kind: 'placeholder', shotId: 'FOLD-04', tone: 'espresso', aspect: '4/5', brief: 'Side profile, folded configuration, showing closed thickness against a neutral wall.' },
+    },
+  ],
+  faq: {
+    kicker: { en: 'Questions', tr: 'Sorular', de: 'Fragen' },
+    headline: { en: 'Questions, answered', tr: 'Sorular, yanıtlar', de: 'Fragen, beantwortet' },
+    media: { kind: 'placeholder', shotId: 'HOME-FAQ', tone: 'oak', aspect: '3/4', brief: 'Late-afternoon shadow of a hand and a folding table on a limewashed wall. Real light, no props.' },
+    items: [
+      {
+        q: { en: 'When can I buy?', tr: 'Ne zaman satın alabilirim?', de: 'Wann kann ich kaufen?' },
+        a: {
+          en: 'Not yet. Our first objects are in design and prototyping. Join the waiting list and we will write when the first pieces are ready.',
+          tr: 'Henüz değil. İlk objelerimiz tasarım ve prototip aşamasında. Bekleme listesine katılın; ilk parçalar hazır olduğunda size yazalım.',
+          de: 'Noch nicht. Unsere ersten Objekte sind in Gestaltung und Prototyping. Tragen Sie sich in die Warteliste ein — wir schreiben, sobald die ersten Stücke bereit sind.',
+        },
+      },
+      {
+        q: { en: 'Where will you deliver?', tr: 'Nerelere gönderim yapacaksınız?', de: 'Wohin liefern Sie?' },
+        a: {
+          en: 'Delivery countries, costs and times will be published before launch. We do not ship yet.',
+          tr: 'Gönderim yapılacak ülkeler, ücretler ve süreler lansmandan önce yayımlanacak. Şu anda gönderim yapmıyoruz.',
+          de: 'Lieferländer, Kosten und Zeiten veröffentlichen wir vor dem Start. Derzeit versenden wir noch nicht.',
+        },
+      },
+      {
+        q: { en: 'What are the objects made of?', tr: 'Objeler neyden yapılıyor?', de: 'Woraus sind die Objekte?' },
+        a: {
+          en: 'Solid walnut, oak and ash, matte stoneware, brushed stainless steel and linen. Each product page lists its materials; specifications are confirmed after prototyping.',
+          tr: 'Masif ceviz, meşe ve dişbudak, mat taş seramik, fırçalanmış paslanmaz çelik ve keten. Her ürün sayfası malzemelerini listeler; teknik özellikler prototipten sonra netleşir.',
+          de: 'Massiver Nussbaum, Eiche und Esche, mattes Steinzeug, gebürsteter Edelstahl und Leinen. Jede Produktseite nennt ihre Materialien; Spezifikationen werden nach dem Prototyping bestätigt.',
+        },
+        link: { href: '/materials', label: { en: 'Explore materials', tr: 'Malzemeleri keşfet', de: 'Materialien entdecken' } },
+      },
+      {
+        q: { en: 'How do I look after natural materials?', tr: 'Doğal malzemelere nasıl bakarım?', de: 'Wie pflege ich natürliche Materialien?' },
+        a: {
+          en: 'Gently, and not very often. Our care guides explain each material, step by step.',
+          tr: 'Nazikçe ve çok sık değil. Bakım rehberlerimiz her malzemeyi adım adım anlatır.',
+          de: 'Sanft und nicht allzu oft. Unsere Pflegeanleitungen erklären jedes Material Schritt für Schritt.',
+        },
+        link: { href: '/care', label: { en: 'Read the care guides', tr: 'Bakım rehberlerini oku', de: 'Pflegeanleitungen lesen' } },
+      },
+      {
+        q: { en: 'Do you work with hotels and restaurants?', tr: 'Otel ve restoranlarla çalışıyor musunuz?', de: 'Arbeiten Sie mit Hotels und Restaurants?' },
+        a: {
+          en: 'We are building a trade programme for hospitality, interior and retail partners. You can introduce your project through the trade page.',
+          tr: 'Konaklama, iç mimarlık ve perakende iş ortakları için bir profesyonel program hazırlıyoruz. Projenizi profesyonel sayfası üzerinden iletebilirsiniz.',
+          de: 'Wir bauen ein Trade-Programm für Hotellerie, Innenarchitektur und Handel auf. Stellen Sie Ihr Projekt über die Trade-Seite vor.',
+        },
+        link: { href: '/trade', label: { en: 'Trade', tr: 'Profesyonel', de: 'Trade' } },
+      },
+    ],
+  },
 };

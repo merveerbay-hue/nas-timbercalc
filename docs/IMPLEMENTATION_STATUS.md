@@ -30,6 +30,8 @@ commerce adapter. It is private, not deployed, not indexed and cannot take order
 | SEO metadata, hreflang, JSON-LD (Organization, Breadcrumb, Article) | Done |
 | Server actions (newsletter, trade) with validation, honeypot, rate limit | Done (mock — nothing stored or sent) |
 
+- Home page rebuilt as ten scroll scenes (sticky hero film, hairline grid scene, stacking step cards, philosophy lines, journal carousel, FAQ accordion) — see DESIGN_SYSTEM.md › Scroll scenes. Verified: no console errors, no horizontal overflow at 1440/390, axe 0 violations on 9 pages.
+
 ## Mocked / placeholder
 
 - All product, editorial and market content (`src/content/`) — to move to the CMS.
